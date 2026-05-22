@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI ATS Resume Analyzer</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        body{
+            background-color: #f4f4f4;
+            transition: 0.3s;
+        }
+
+        .container-box{
+            background: white;
+            padding: 40px;
+            margin-top: 50px;
+            border-radius: 15px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        h1{
+            margin: 0;
+        }
+
+        .result-box{
+            background-color: #e8f5e9;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="container-box">
+
+            <!-- Heading + Dark Mode -->
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <h1>AI ATS Resume Analyzer</h1>
+
+                <button
+                    class="btn btn-dark"
+                    id="darkModeBtn"
+                >
+                    Dark Mode
+                </button>
+
+            </div>
+
+            <!-- Form -->
+
+            <form method="POST" enctype="multipart/form-data">
+
+                <!-- Resume Upload -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Upload Resume PDF
+                    </label>
+
+                    <input
+                        type="file"
+                        class="form-control"
+                        name="resume"
+                        accept=".pdf"
+                        required
+                    >
+
+                    <div class="form-text">
+                        Upload only PDF resume files.
+                    </div>
+
+                </div>
+
+                <!-- Job Description -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Paste Job Description
+                    </label>
+
+                    <textarea
+                        class="form-control"
+                        name="job_description"
+                        rows="6"
+                        placeholder="Paste Job Description Here..."
+                        required
+                    ></textarea>
+
+                </div>
+
+                <!-- Submit Button -->
+
+                <button
+                    type="submit"
+                    class="btn btn-primary w-100"
+                    id="analyzeBtn"
+                >
+                    Analyze Resume
+                </button>
+
+            </form>
+
+            <!-- Result -->
+
+            {% if result %}
+
+                {% if "not a valid resume" in result or "Please upload" in result %}
+
+                    <div class="alert alert-danger mt-4">
+
+                        {{ result }}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="result-box">
+
+                        <h3>Analysis Result</h3>
+
+                        <hr>
+
+                        {{ result }}
+
+                    </div>
+
+                {% endif %}
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+
+    <script>
+
+        // Loading Button
+
+        const form = document.querySelector("form");
+        const button = document.getElementById("analyzeBtn");
+
+        form.addEventListener("submit", () => {
+
+            button.innerHTML = "Analyzing Resume...";
+            button.disabled = true;
+
+        });
+
+
+        // Dark Mode
+
+        const darkBtn = document.getElementById("darkModeBtn");
+
+        darkBtn.addEventListener("click", () => {
+
+            document.body.classList.toggle("bg-dark");
+            document.body.classList.toggle("text-white");
+
+            const box = document.querySelector(".container-box");
+
+            box.classList.toggle("bg-dark");
+            box.classList.toggle("text-white");
+
+        });
+
+    </script>
+
+</body>
+
+</html>
